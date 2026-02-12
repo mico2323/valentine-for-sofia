@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine ❤️</title>
+
+<style>
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#c9184a,#ff4d6d);
+font-family:sans-serif;
+overflow:hidden;
+}
+
+.container{
+background:#fff0f3;
+padding:80px;
+border-radius:40px;
+text-align:center;
+position:relative;
+color:#4a0d16;
+z-index:2;
+}
+
+button{
+padding:14px 45px;
+border:none;
+border-radius:50px;
+cursor:pointer;
+margin:10px;
+font-size:16px;
+}
+
+.yes{
+background:#d6336c;
+color:white;
+}
+
+.no{
+background:#ffd6e0;
+position:absolute;
+left:60%;
+}
+
+#response{
+margin-top:30px;
+font-style:italic;
+font-size:18px;
+}
+
+/* FIREWORK PARTICLES */
+.firework{
+position:absolute;
+width:8px;
+height:8px;
+border-radius:50%;
+animation:explode 1.2s ease-out forwards;
+}
+
+@keyframes explode{
+to{
+transform:translate(var(--x),var(--y));
+opacity:0;
+}
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+<h1>Will you let me continue pursuing you? ❤️</h1>
+<button class="yes" onclick="yesAnswer()">Yes 💖</button>
+<button class="no" id="noBtn">No 🤍</button>
+<p id="response"></p>
+</div>
+
+<script>
+let noCount = 0;
+
+function createExplosion(x,y){
+for(let i=0;i<150;i++){
+let fw=document.createElement("div");
+fw.className="firework";
+fw.style.background="hsl(" + Math.random()*360 + ",100%,60%)";
+fw.style.left=x+"px";
+fw.style.top=y+"px";
+
+let angle=Math.random()*2*Math.PI;
+let radius=Math.random()*600+200; // BIG radius
+
+fw.style.setProperty("--x",Math.cos(angle)*radius+"px");
+fw.style.setProperty("--y",Math.sin(angle)*radius+"px");
+
+document.body.appendChild(fw);
+
+setTimeout(()=>fw.remove(),1200);
+}
+}
+
+function yesAnswer(){
+document.getElementById("response").innerHTML =
+"You just made this Valentine unforgettable. ❤️";
+
+let width=window.innerWidth;
+let height=window.innerHeight;
+
+/* Multiple explosion waves */
+for(let wave=0;wave<6;wave++){
+setTimeout(()=>{
+createExplosion(Math.random()*width, Math.random()*height);
+}, wave*400);
+}
+}
+
+/* Moving NO button */
+let noBtn=document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseover",()=>{
+noBtn.style.left=Math.random()*80+"%";
+noBtn.style.top=Math.random()*80+"%";
+
+noCount++;
+
+if(noCount===3){
+document.getElementById("response").innerHTML="Are you sure? 🥺";
+}
+if(noCount===6){
+document.getElementById("response").innerHTML="I promise I'm serious about you.";
+}
+if(noCount===9){
+document.getElementById("response").innerHTML="Okay okay... but I had to try. ❤️";
+}
+});
+</script>
+
+</body>
+</html>
